@@ -19,7 +19,7 @@
 import unittest
 import os.path;
 from saccubus import test_common;
-from . import firefox, constant;
+from saccubus.net.login import firefox, constant;
 
 class Test(unittest.TestCase):
 	def setUp(self):
