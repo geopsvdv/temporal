@@ -38,7 +38,7 @@ const std::string TAG("SimpleCommentFactory");
 
 const double SimpleCommentFactory::ShadowWidth = 5.0;
 
-SimpleCommentFactory::SimpleCommentFactory(logging::Logger& log, cairo::Renderer* renderer)
+SimpleCommentFactory::SimpleCommentFactory(logging::Logger& log, cairo::Renderer* renderer, const std::map<std::string, std::string> & config)
 :CommentFactory(log, renderer)
 {
 #if USE_WINDOWS_NATIVE

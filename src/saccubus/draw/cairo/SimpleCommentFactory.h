@@ -21,6 +21,7 @@
 
 #define USE_WINDOWS_NATIVE (defined(WIN32) && (1))
 
+#include <map>
 #if USE_WINDOWS_NATIVE
 #include <cairo/cairo-win32.h>
 #else
@@ -46,7 +47,7 @@ private:
 	DEF_ATTR_ACCESSOR(private, private, cairo_t*, emptyCairo);
 	DEF_ATTR_ACCESSOR(private, private, cairo_surface_t*, emptySurface);
 public:
-	SimpleCommentFactory(logging::Logger& log, cairo::Renderer* renderer);
+	SimpleCommentFactory(logging::Logger& log, cairo::Renderer* renderer, const std::map<std::string, std::string> & config);
 	virtual ~SimpleCommentFactory();
 private:
 	void setColor(cairo_t* cairo, unsigned int color);
