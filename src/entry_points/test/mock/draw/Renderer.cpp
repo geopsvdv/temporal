@@ -18,13 +18,14 @@
 
 #include "Renderer.h"
 #include "Sprite.h"
+#include "Context.h"
 
 namespace saccubus {
 namespace mock {
 namespace draw {
 
 Renderer::Renderer(logging::Logger& log)
-:saccubus::draw::Renderer(log, 640, 480){
+:saccubus::draw::Renderer(log){
 }
 
 Renderer::~Renderer() {
@@ -35,21 +36,9 @@ saccubus::draw::RawSprite* Renderer::createRawSprite(int w, int h)
 	return new Sprite(log, handler(), w, h);
 }
 
-void Renderer::draw(int x, int y, Sprite* spr)
+std::tr1::shared_ptr<saccubus::draw::Context> Renderer::createContext(enum Format fmt, void* data, int w, int h, int stride)
 {
-	this->drawQuery.push_back(std::pair<std::pair<int,int>,Sprite* >(std::pair<int, int>(x, y), spr));
+	return std::tr1::shared_ptr<saccubus::draw::Context>(new Context(this->log, handler()));
 }
 
-Renderer::QueryIterator Renderer::queryBegin()
-{
-	return this->drawQuery.begin();
-}
-Renderer::QueryIterator Renderer::queryEnd()
-{
-	return this->drawQuery.end();
-}
-std::size_t Renderer::querySize()
-{
-	return this->drawQuery.size();
-}
 }}}
