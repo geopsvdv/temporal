@@ -29,22 +29,29 @@ namespace item {
 class NekoItem: public saccubus::layer::item::Item {
 public:
 	enum PosX{
+		UndefinedX,
 		CenterX,
 		Right,
 		Left
 	};
 	enum PosY{
+		UndefinedY,
 		CenterY,
 		Top,
 		Bottom
 	};
-	DEF_ATTR_ACCESSOR(public, private, enum PosX, posX);
-	DEF_ATTR_ACCESSOR(public, private, enum PosY, posY);
+	enum PosX _posX;
+	enum PosY _posY;
 	DEF_ATTR_ACCESSOR(public, private, nekomata::system::Drawable*, drawable);
 public:
 	NekoItem(nekomata::system::Drawable* nekoDrawable);
 	virtual ~NekoItem();
+public:
 	virtual void invalidate();
+	enum PosX posX();
+	enum PosY posY();
+private:
+	void reload();
 };
 
 }}}
