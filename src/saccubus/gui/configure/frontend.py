@@ -18,8 +18,9 @@
 '''
 
 import tkinter
-from saccubus.gui.configure.panel import ConfigurePanel
-class FrontEndConfigureWindow(tkinter.Toplevel):
+from saccubus.gui.configure.base import ConfigurePanel, IntegerConfigurePanel,\
+	FileConfigurePanel, ConfigureSectionPanel
+class FrontendConfigureWindow(tkinter.Toplevel):
 	'''
 	フロントエンドの設定です。変換手順を決定するオプションファイルの指定などを行います。
 	'''
@@ -28,8 +29,31 @@ class FrontEndConfigureWindow(tkinter.Toplevel):
 		コンストラクタ
 		'''
 		tkinter.Toplevel.__init__(self, master)
+		self.geometry("360x480")
 		self.protocol("WM_DELETE_WINDOW", lambda: self.destroy())
 		self.title("フロントエンド設定")
 		self.focus_set()
 		self.grab_set()
-		ConfigurePanel(self).pack(expand=tkinter.YES, fill=tkinter.BOTH)
+		
+		'''
+		具体的な設定項目
+		'''
+		confPanel = ConfigurePanel(self)
+		generalSection = ConfigureSectionPanel(confPanel, "一般的な設定")
+		IntegerConfigurePanel(generalSection, "同時変換数", "同時に変換する動画数を指定します。", "parallel",1).deploy()
+		FileConfigurePanel(generalSection, "変換設定プラグインディレクトリ", "変換設定プラグインのディレクトリを指定します。", FileConfigurePanel.Directory, "convert-plugin-dir", "./conv_plugins").deploy()
+		
+		'''
+		最後に配置
+		'''
+		confPanel.pack(expand=tkinter.YES, fill=tkinter.BOTH)
+		self.initExitPanel()
+	
+	def initExitPanel(self):
+		frame=tkinter.Frame(self)
+		tkinter.Button(frame, text="　　OK　　", command=self.onOkButtonClicked).pack(expand=tkinter.YES, fill=tkinter.X, side=tkinter.LEFT)
+		tkinter.Button(frame, text="キャンセル", command=lambda *a: self.destroy()).pack(expand=tkinter.YES, fill=tkinter.X, side=tkinter.LEFT)
+		frame.pack(expand=tkinter.NO, fill=tkinter.X)
+	
+	def onOkButtonClicked(self):
+		pass
